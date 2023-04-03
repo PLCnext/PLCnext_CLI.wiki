@@ -1,18 +1,3 @@
-##### Table of Contents
-* [1 Introduction to the PLCnCLI Template System](#1introduction-to-the-plcncli-template-system)
-  * [1.1 Placeholder Syntax](#11placeholder-syntax)
-  * [1.2 Getting Started](#12getting-started)
-* [2 Template Syntax](#2template-syntax)
-  * [2.1 Available Control Sequences](#21available-control-sequences)
-    * [2.1.1 no-duplicate-lines](#211no-duplicate-lines)
-    * [2.1.2 if-exist](#212if-exist)
-    * [2.1.3 if](#213if)
-    * [2.1.4 foreach](#214foreach)
-  * [2.2 Example](#22example)
-* [3 Template Management](#3template-management)
-  * [3.1 Creating a Template](#31creating-a-template)
-  * [3.2 Activating a Template](#32activating-a-template)
-
 # 1 Introduction to the PLCnCLI Template System
 
 Welcome to the PLCnCLI Template System documentation! This template system is a powerful and flexible tool designed to simplify the generation of files based on user-defined templates containing placeholders. These placeholders are automatically evaluated and filled by the PLCnCLI, streamlining the process of creating files with dynamic content.The template system is ideal for use cases such as code generation, configuration file management, and document templating, where the goal is to produce consistently formatted files with varying content. By leveraging the expressive syntax of the PLCnCLI Template System, users can focus on defining the structure and logic of their templates, while the system takes care of the rest.
@@ -174,3 +159,4 @@ After updating the templates repository file, add it to the PLCnCLI settings usi
 `plcncli set setting -a TemplateLocations path/to/Templates.xml`  
 
 This command adds the path to your templates repository file to the PLCnCLI settings, making all the templates defined in the repository available for use.
+
