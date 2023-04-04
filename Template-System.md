@@ -226,3 +226,7 @@ In this case, the `directoryName` group in the pattern captures the directory na
 # 5 Schema Files
 Here is a list of the schema files that specify the above documentation:
 * [TemplatesSchema.xsd](../blob/master/src/PlcNext.Common/Templates/TemplatesSchema.xsd)
+* [TemplateBaseSchema.xsd](../blob/master/src/PlcNext.Common/Templates/TemplateBaseSchema.xsd)
+* [TemplateDescriptionSchema.xsd](../blob/master/src/PlcNext.Common/Templates/TemplateDescriptionSchema.xsd)
+* [TypeTemplateSchema.xsd](../blob/master/src/PlcNext.Common/Templates/TypeTemplateSchema.xsd)
+* [FieldTemplateSchema.xsd](../blob/master/src/PlcNext.Common/Templates/FieldTemplateSchema.xsd)
