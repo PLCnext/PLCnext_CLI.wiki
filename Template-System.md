@@ -139,7 +139,7 @@ To create a template, start by creating a template description file in XML forma
 </TemplateDescription>
 ```
 
-The full specification for template description files can be found in the attached documentation.
+The full specification for template description files can be found below.
 
 Additionally, all files associated with the template need to be created using the template syntax described in the previous sections.
 
@@ -222,3 +222,7 @@ Here's an example of how a FormatTemplate is defined:
 In this example, the FormatTemplate named "directoryName" uses a regular expression pattern to extract the directory name from the file path. The `RegexConversion` element specifies the pattern and the `converted` attribute defines how the matched value should be formatted.
 
 In this case, the `directoryName` group in the pattern captures the directory name, and the `converted` attribute uses `$(directoryName)` to represent the extracted directory name.
+
+# 5 Schema Files
+Here is a list of the schema files that specify the above documentation:
+* [TemplatesSchema.xsd](../blob/master/src/PlcNext.Common/Templates/TemplatesSchema.xsd)
