@@ -160,3 +160,65 @@ After updating the templates repository file, add it to the PLCnCLI settings usi
 
 This command adds the path to your templates repository file to the PLCnCLI settings, making all the templates defined in the repository available for use.
 
+# 4 Special Templates
+
+In addition to standard templates defined with the `TemplateDescription`, the PLCnCLI Template System also supports three types of special templates: TypeTemplates, FieldTemplates, and FormatTemplates. These templates allow for further customization and functionality when working with C++ types, fields, and string transformations.
+
+# 4.1 Type Templates
+
+TypeTemplates are recognized as attributes that can be added to a C++ type. They provide additional metadata or functionality associated with the type. Here's an example of a TypeTemplate:
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<TypeTemplates xmlns="http://www.phoenixcontact.com/schema/clitemplates">
+	<TypeTemplate name="attributes" has-value="true" multiplicity="OneOrMore" split="|" default-value="None">
+		<ValueRestriction ignore-case="true">
+			<Enumeration>Input</Enumeration>
+			<Enumeration>Output</Enumeration>
+			<Enumeration>ReadOnly</Enumeration>
+			<Enumeration>Retain</Enumeration>
+			<Enumeration>Opc</Enumeration>
+			<Enumeration>Ehmi</Enumeration>
+			<Enumeration>ProfiCloud</Enumeration>
+			<Enumeration>Archive</Enumeration>
+		    <Enumeration>None</Enumeration>
+      	    <Enumeration>Hidden</Enumeration>
+		</ValueRestriction>
+	</TypeTemplate>
+</TypeTemplates>
+```
+
+With this TypeTemplate, you can add attributes like `//#attributes(Input|Retain)` to a type. These attributes can be accessed in the template using placeholders like `$(type.attributes)`.
+
+## 4.2 Field Templates
+
+FieldTemplates are recognized as attributes that can be added to a C++ field. Similar to TypeTemplates, they provide additional metadata or functionality associated with the field. Here's an example of a FieldTemplate:
+
+```xml
+<FieldTemplates xmlns="http://www.phoenixcontact.com/schema/clitemplates">
+	<FieldTemplate name="port"/>
+	<FieldTemplate name="name" has-value="true" default-value="$(fieldName)">
+		<ValueRestriction min-length="2" max-length="128" description="An IEC-conform name that does not match any IEC elementary data type.">
+			<Pattern>(?!((?i)^((SAFE)?(BOOL|BYTE|((D|L)?WORD)|(U?(S|D|L)?INT)|(L?(REAL|TIME|T|DATE|D|DATE_AND_TIME|DT|TIME_OF_DAY|TOD))|(W?(STRING|CHAR))|ANALOG))$))(_|==?|-+|\+\+?|##?|:|&amp;|\/|\*)?([0-9a-zA-Z]+(_|&lt;|&gt;|==?|-+|\+\+?|##?|:|&amp;|\/|\*)?)+</Pattern>
+		</ValueRestriction>
+	</FieldTemplate>
+</FieldTemplates>
+```
+
+## 4.3 Format Templates
+
+FormatTemplates are used to transform strings into different strings based on defined patterns. For example, consider a file path `$(output)` with the value "path\to\file\directory\file.cpp". By applying a FormatTemplate, `$(output.format.directoryName)`, the result would be "directory".
+
+Here's an example of how a FormatTemplate is defined:
+
+```xml
+<FormatTemplates xmlns="http://www.phoenixcontact.com/schema/clitemplates">
+  <FormatTemplate name="directoryName">
+	<RegexConversion pattern="^.*?[\/\\](?&lt;directoryName&gt;[^\/\\]*)[\/\\]?\s*$" converted="$(directoryName)"/>
+  </FormatTemplate>
+</FormatTemplates>
+```
+
+In this example, the FormatTemplate named "directoryName" uses a regular expression pattern to extract the directory name from the file path. The `RegexConversion` element specifies the pattern and the `converted` attribute defines how the matched value should be formatted.
+
+In this case, the `directoryName` group in the pattern captures the directory name, and the `converted` attribute uses `$(directoryName)` to represent the extracted directory name.
