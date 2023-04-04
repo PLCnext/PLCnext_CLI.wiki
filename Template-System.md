@@ -164,7 +164,7 @@ This command adds the path to your templates repository file to the PLCnCLI sett
 
 In addition to standard templates defined with the `TemplateDescription`, the PLCnCLI Template System also supports three types of special templates: TypeTemplates, FieldTemplates, and FormatTemplates. These templates allow for further customization and functionality when working with C++ types, fields, and string transformations.
 
-# 4.1 Type Templates
+## 4.1 Type Templates
 
 TypeTemplates are recognized as attributes that can be added to a C++ type. They provide additional metadata or functionality associated with the type. Here's an example of a TypeTemplate:
 
